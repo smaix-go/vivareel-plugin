@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="vrGrad" x1="16" y1="16" x2="112" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="55%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#EC4899"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#vrGrad)"/>
+  <path d="M36 42L60 88L70 68L92 42H78L62 66L50 42H36Z" fill="#FFFFFF"/>
+  <circle cx="90" cy="84" r="9" fill="#FFFFFF" fill-opacity="0.92"/>
+</svg>

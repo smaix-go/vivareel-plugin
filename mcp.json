@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "vivareel": {
+      "type": "streamable-http",
+      "url": "https://mcp.vivareel.ai/mcp",
+      "autoApproveTools": [
+        "list_models",
+        "get_points_balance",
+        "estimate_points",
+        "list_canvas_projects",
+        "get_canvas_project",
+        "get_task"
+      ]
+    }
+  }
+}

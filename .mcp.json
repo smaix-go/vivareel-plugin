@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "vivareel": {
+      "type": "http",
+      "url": "https://mcp.vivareel.ai/mcp"
+    }
+  }
+}
