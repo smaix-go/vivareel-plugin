@@ -23,6 +23,7 @@ zip -r -MM "$BUILD_ZIP" \
   commands \
   README.md \
   README.en.md \
+  README.zh-CN.md \
   docs/en \
   LICENSE \
   -x "*.DS_Store" "*/.DS_Store"

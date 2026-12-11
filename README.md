@@ -1,56 +1,91 @@
-# VivaReel Plugin (`vivareel-plugin`)
+# VivaReel Plugin
 
-简体中文 · [English](README.en.md)
+[简体中文](README.zh-CN.md) · [VivaReel](https://vivareel.ai/)
 
-在客户端中创作多风格剧本，或通过标准 MCP Streamable HTTP（`https://mcp.vivareel.ai/mcp`）+ OAuth 2.1 接入 VivaReel，使用站内积分生图、生视频和视频换人。音频生成取决于 `list_models(kind="audio")` 返回的可用模型。成片默认同步至 VivaReel 在线画布，客户端具备终端和工作区写入权限时也可下载到本地。
+Write a short drama, generate storyboard images and video, and continue editing on your VivaReel canvas from the AI client you already use.
 
-文档顶部的「English」会打开对应的英文页面。在会话中说「用中文」或「用英文」即可指定技能的回复语言。未指定时，通常沿用当前请求的语言。改写或续写剧本时，正文沿用原稿语言。
+- **Write and revise scripts.** Start from an idea, revise a draft, or continue an episode. Choose from twelve style presets and request a Markdown script, a storyboard, or shot-by-shot prompts. The skill uses your client's model and requires no VivaReel sign-in or credits. [Style presets](docs/en/skills/vivareel-script/references/style-presets.md)
+- **Generate media.** Connect your VivaReel account to use credits for image generation, video generation, and character replacement. Audio generation depends on the models available to your account.
+- **Keep working on your canvas.** Generated media syncs to the VivaReel canvas by default. Clients with terminal and workspace write access can also save files locally.
 
-## 剧本创作
+## Ask an agent to set it up
 
-`vivareel-script` 支持从一句创意写剧本、改写原稿、续写和同题多版本。可选[十二种风格预设](skills/vivareel-script/references/style-presets.md)，也可以自然描述混搭风格。正稿以 Markdown 交付，分镜和逐镜提示词按需生成。剧本写作使用客户端模型，无需登录 VivaReel 或消耗 VivaReel 积分。
-
-在 SevenGo 使用 `/vivareel-script`，在支持技能的客户端也可直接提出剧本需求。例如：
+Paste this prompt into a local Codex session with terminal access.
 
 ```text
-/vivareel-script 写一条 60 秒竖屏短剧。外卖员送到一扇每天都会消失的门，悬疑开场，温情收尾。
+Set up VivaReel in my local Codex using https://github.com/smaix-go/vivareel-plugin, including the vivareel MCP server and the vivareel-script and vivareel-canvas user skills, and let me know when to authorize VivaReel in the browser.
 ```
 
-技能说明见[剧本创作](skills/vivareel-script/SKILL.md)与[画布与积分](skills/vivareel-canvas/SKILL.md)。
+Codex can add the server and install the skills if it can write to your local configuration. Complete the OAuth sign-in in your browser, then ask Codex to verify the connection.
 
-命令文档包括[写剧本](commands/vivareel-script.md)、[生图](commands/vivareel-image.md)、[生视频](commands/vivareel-video.md)、[视频换人](commands/vivareel-face-swap.md)与[画布管理](commands/vivareel-canvas.md)。
+For another local coding agent that can edit its client's settings, use this prompt to add the MCP connection.
 
-## 1. SevenGo
+```text
+Set up the VivaReel MCP server in this client using https://github.com/smaix-go/vivareel-plugin and let me know when to authorize VivaReel in the browser.
+```
 
-在 SevenGo 插件管理中通过 **Git 仓库地址**、**本地目录** 或 **ZIP 压缩包** 安装插件，无需额外安装 Node 或 Python。
+## Choose your client
 
-插件内置 `/vivareel-script`、`/vivareel-image`、`/vivareel-video`、`/vivareel-face-swap`、`/vivareel-canvas`，以及 `vivareel-script` 和 `vivareel-canvas` 技能。首次调用媒体或画布工具时，浏览器会打开 VivaReel OAuth 2.1 授权页。
+| Client | Installation |
+| --- | --- |
+| [SevenGo](#sevengo) | Install the full plugin from GitHub, a local folder, or a ZIP archive |
+| [Codex](#codex) | Connect through the desktop app or CLI and optionally install the scriptwriting and canvas skills |
+| [Qoder](#qoder) | Open the MCP install link in Qoder IDE or use the CLI settings file |
+| [Cursor](#cursor) | Use **Add to Cursor** or configure MCP manually |
+| [Claude Code](#claude-code) | Run `claude mcp add` and sign in through `/mcp` |
+| [Other MCP clients](#other-mcp-clients) | Connect using Streamable HTTP and OAuth |
 
-## 2. Codex (CLI / App)
+### SevenGo
 
-### 命令行一键接入
+1. Open **Plugins & Skills → Plugins → Install plugin** and choose **Git repository**.
+2. Paste the repository URL. Select **Inspect package**, then **Install plugin**.
+
+   ```text
+   https://github.com/smaix-go/vivareel-plugin.git
+   ```
+
+3. Make sure the plugin is enabled. Type `/` in the chat composer to select a VivaReel command. The first time you use a media or canvas tool, follow the prompts to sign in and authorize VivaReel.
+
+You can also choose **Local folder** or **ZIP archive** if you already have the source or an installation package. [Build the ZIP from source](#build-the-zip-from-source)
+
+| Command | What it does |
+| --- | --- |
+| [`/vivareel-script`](docs/en/commands/vivareel-script.md) | Write, revise, or continue a script |
+| [`/vivareel-image`](docs/en/commands/vivareel-image.md) | Generate an image from a description or reference image |
+| [`/vivareel-video`](docs/en/commands/vivareel-video.md) | Generate video from text, keyframes, or reference media |
+| [`/vivareel-face-swap`](docs/en/commands/vivareel-face-swap.md) | Replace a character using a source video and a reference face image |
+| [`/vivareel-canvas`](docs/en/commands/vivareel-canvas.md) | Check your credit balance, find a canvas, or review generation history |
+
+### Codex
+
+**Desktop app.** Open **Settings → MCP servers → Add server**. Name the server `vivareel`, select **Streamable HTTP**, and enter `https://mcp.vivareel.ai/mcp`. Save and restart the app, then select **Authenticate**.
+
+**CLI.** Run these commands in your terminal and follow the browser prompts to authorize VivaReel.
 
 ```bash
 codex mcp add vivareel --url https://mcp.vivareel.ai/mcp
 codex mcp login vivareel
 ```
 
-### 或手动写入 `~/.codex/config.toml`
+In a Codex conversation, type `/mcp` to see the connected VivaReel tools. [Codex MCP documentation](https://learn.chatgpt.com/docs/extend/mcp?surface=cli)
 
-```toml
-[mcp_servers.vivareel]
-url = "https://mcp.vivareel.ai/mcp"
+To install a skill, copy the entire [`vivareel-script`](skills/vivareel-script/) or [`vivareel-canvas`](skills/vivareel-canvas/) folder to `~/.agents/skills/` for your user account or `.agents/skills/` in your project. Then invoke it in a conversation with `$vivareel-script` or `$vivareel-canvas`. [Codex skills documentation](https://learn.chatgpt.com/docs/build-skills)
+
+### Qoder
+
+With Qoder IDE installed, paste this link into your browser's address bar. Open Qoder, confirm the VivaReel MCP configuration, and authorize your account. [Qoder deeplink documentation](https://docs.qoder.com/user-guide/deeplink)
+
+```text
+qoder://aicoding.aicoding-deeplink/mcp/add?name=vivareel&config=JTdCJTIydHlwZSUyMiUzQSUyMmh0dHAlMjIlMkMlMjJ1cmwlMjIlM0ElMjJodHRwcyUzQSUyRiUyRm1jcC52aXZhcmVlbC5haSUyRm1jcCUyMiU3RA%3D%3D
 ```
 
-连接后在 Codex 会话内可执行 `/mcp` 检查媒体与画布工具。将 `skills/vivareel-script/` 或 `skills/vivareel-canvas/` 整个目录复制到 Codex 的技能目录，即可在会话中调用 `$vivareel-script` 或 `$vivareel-canvas`。
+To add the connector manually, follow these steps.
 
-## 3. Qoder (IDE / CLI)
+1. Open **Extensions → Connectors → Add Connector** and select **Add custom MCP**. In versions with an **MCP → My Servers** page, select **Add** there.
+2. Select **Streamable HTTP**, name the connector `vivareel`, and enter `https://mcp.vivareel.ai/mcp`. You can also paste the configuration below in JSON mode.
+3. Save and enable the connector, then follow the prompts to authorize VivaReel.
 
-### 方式一：Settings 手动添加
-
-1. 打开 Qoder 设置（macOS: `⌘ ⇧ ,`，Windows/Linux: `Ctrl + Shift + ,`）
-2. 进入左侧 **MCP** → **My Servers** → 点击 **+ Add**
-3. 粘贴以下配置：
+For Qoder CLI, merge the same configuration into `~/.qoder/settings.json`. Type `/mcp` in a session to check the connection. [Qoder connector documentation](https://docs.qoder.com/qoder/connectors) · [Qoder CLI configuration reference](https://docs.qoder.com/cli/mcp-reference)
 
 ```json
 {
@@ -63,37 +98,47 @@ url = "https://mcp.vivareel.ai/mcp"
 }
 ```
 
-### 方式二：插件包导入
+### Cursor
 
-本目录已包含 `.qoder-plugin/plugin.json`、`.mcp.json` 与两项技能所在的 `skills/` 目录，可直接作为 Qoder Plugin 导入或打包分发。
+Open the install link, confirm the VivaReel MCP server in Cursor, and follow the sign-in prompts. [Add to Cursor](https://cursor.com/install-mcp?name=vivareel&config=eyJ1cmwiOiJodHRwczovL21jcC52aXZhcmVlbC5haS9tY3AifQ%3D%3D)
 
-## 4. Cursor / Claude Code / 其他标准 MCP 客户端
-
-所有支持远程 Streamable HTTP 与 OAuth 2.1（PKCE + DCR）的 MCP 客户端均可直接使用：
-
-- **Server URL**: `https://mcp.vivareel.ai/mcp`
-- **Transport**: `http` / `streamable-http`
-- **Auth**: OAuth 2.1 (PKCE `S256` + Dynamic Client Registration)
-
-标准 `.mcp.json` 示例：
+To configure it manually, save this configuration to `.cursor/mcp.json` in your project or `~/.cursor/mcp.json` for your user account. If the file already contains servers, add `vivareel` to the existing `mcpServers` object. In Cursor's MCP settings, enable `vivareel` and follow the sign-in prompts. [Cursor MCP documentation](https://cursor.com/guides/coding-agent-mcp)
 
 ```json
 {
   "mcpServers": {
     "vivareel": {
-      "type": "http",
       "url": "https://mcp.vivareel.ai/mcp"
     }
   }
 }
 ```
 
-## 5. 打包与发布
+### Claude Code
 
-执行以下命令生成同一个中英双语安装包。
+Run this command in the project where you want to use VivaReel.
 
 ```bash
-bash scripts/package.sh
+claude mcp add --transport http vivareel https://mcp.vivareel.ai/mcp
 ```
 
-输出产物位于 `dist/vivareel-plugin-v<version>.zip`。
+Open Claude Code, type `/mcp`, and select `vivareel` to authorize it in your browser. [Claude Code MCP documentation](https://code.claude.com/docs/en/mcp)
+
+### Other MCP clients
+
+Add a remote server using **Streamable HTTP** and the URL `https://mcp.vivareel.ai/mcp`. Your client needs OAuth 2.1 with PKCE (S256) and Dynamic Client Registration. Save the configuration and follow your client's authorization prompts.
+
+## Try it out
+
+- **Write a script.** Choose `/vivareel-script` in SevenGo or invoke `$vivareel-script` in Codex. Ask “Write a 60-second vertical short about a delivery rider who finds a door that disappears every day. Open with suspense and end on a warm note.” [Scriptwriting guide](docs/en/skills/vivareel-script/guide.md)
+- **Check your connection.** After authorizing VivaReel, ask “Use VivaReel to check my credit balance.” To generate media, try “Use VivaReel to create a storyboard image of a street on a rainy night and save it to my short drama canvas.” [Canvas and credits guide](docs/en/skills/vivareel-canvas/guide.md)
+
+## Build the ZIP from source
+
+With Bash, Python 3, and `zip` installed, run these commands. The build writes `vivareel-plugin-v<version>.zip` to `dist/`.
+
+```bash
+git clone https://github.com/smaix-go/vivareel-plugin.git
+cd vivareel-plugin
+bash scripts/package.sh
+```
