@@ -2,9 +2,9 @@
   "name": "vivareel-plugin",
   "displayName": "VivaReel Plugin",
   "version": "1.0.0",
-  "description": "使用 VivaReel 站内积分生成图片、视频、音频并自动保存至你的画布与本地工作区",
+  "description": "创作多风格剧本，并使用 VivaReel 站内积分生成图片、视频和音频，保存至画布与本地工作区",
   "author": "VivaReel",
   "category": "Creative & Media",
-  "logo": "logo.svg",
+  "logo": "logo.png",
   "mcpServers": "mcp.json"
 }

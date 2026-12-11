@@ -1,0 +1,22 @@
+# Style Presets
+
+[简体中文](../../../../../skills/vivareel-script/references/style-presets.md) · English
+
+Use the techniques that fit the story. Choose the delivery format based on what the film is for.
+
+| Style | Audience expectations and story progression | Performance, audiovisual choices, and ending |
+| --- | --- | --- |
+| Mystery and deduction | Open with a specific anomaly the audience wants explained. Put visible clues in the characters' actions. Let discoveries change what the audience suspects. | Establish evidence through objects, actions, or sounds. Make the reveal reframe an earlier detail. A standalone script can solve the main mystery, and a series can answer one question before opening another. |
+| Psychological thriller | Gradually make a familiar setting feel unsafe. Limit the facts the audience can access and let the character's judgment drift away from their actual situation. | Build pressure with recurring actions, sounds, or details that change slightly each time. In the climax, make the character act on a judgment. Leave some uncertainty if the ending benefits from it. |
+| Folk horror | Give customs, taboos, and place a direct effect on what the characters can do. Establish a practice, then give a breach or misreading a consequence. | Build atmosphere through familiar objects, ambient sound, or an unsettling detail. Pay off the rule or action already established. |
+| Light comedy | Start with a misunderstanding, competing goals, or a personal agenda. Let each attempted fix make the situation funnier or more complicated. | Use interruptions, pauses, reactions, or physical contrast. End with a callback to a line, action, or object from the opening. |
+| Dark comedy | Put characters in an absurd situation whose rules they take seriously. Let their attempts to follow those rules expose a problem with a system, relationship, or desire. | Use restrained or deadpan dialogue and give actions concrete consequences. Let the same event be funny and uncomfortable. |
+| Warm realism | Give characters a recognizable everyday need. Use ordinary details to reveal a relationship and give the turning point to a small, deliberate choice. | Let cooking, tidying, or waiting carry emotion. Close with a plain line or small gesture and give the feeling time to land. |
+| Romance | Give both people distinct goals and reservations. Advance the relationship through testing boundaries, missed opportunities, concessions, or honesty. | Let action reveal what the characters feel beneath everyday dialogue. Deliver the meeting, commitment, reunion, or parting that fits the requested tone. |
+| Underdog comeback | Establish the pressure and the protagonist's goal early. Seed the skill, evidence, or leverage that enables them to turn the situation around. | Show the payoff through the result or the opponent's reaction. In a series, introduce the next obstacle after the episode delivers its win. |
+| Action adventure | Establish the objective, the space, and the obstacles. Let each action change position, resources, risk, or a relationship. | Keep the sequence and geography readable. Center the climax on a choice and pay off an established skill, prop, or collaboration. |
+| High-concept sci-fi | Establish the speculative premise in one sentence. Show its rules in action, then make the protagonist weigh the cost of using them. | Convey the premise through interfaces, objects, and reactions. End on the rule's human consequences and communicate extra details through action where possible. |
+| Fantasy fable | Choose a fantastical rule or recurring image that expresses a theme. Give the characters a human dilemma with a meaningful cost. | Let the image change as the characters make their choices. End on a specific action or image that carries the meaning. |
+| Period wuxia | Put a promise, rivalry, school, or obligation to honor at the center of a choice. Let each encounter shift the power, relationship, or cost. | Use weapons, tokens, forms of address, and etiquette to show relationships. Match the formality of the dialogue to the audience. Pay off a vow, betrayal, or moral choice in the climax. |
+
+Mystery emphasizes the question and answer. A psychological thriller emphasizes the pressure on the character and audience. Folk horror emphasizes the consequences of a local taboo. When blending styles, one can drive the plot while another shapes viewpoint, performance, or the ending.

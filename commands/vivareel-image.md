@@ -1,11 +1,11 @@
 ---
-description: 使用 VivaReel 站内积分生成画布图片并保存到本地工作区与 VivaReel 画布
+description: 使用 VivaReel 站内积分生成画布图片并保存到本地工作区与 VivaReel 画布 / Use VivaReel points to generate an image and save it to the canvas and workspace
 ---
 
-请加载 `vivareel-canvas` 技能，并帮助用户完成 VivaReel 图片生成任务：
-1. 调用 `list_models(kind="image")` 确认可用生图模型（`is_available == true`）。
-2. 如用户提供了本地参考图，先通过 `create_upload_url` + `curl -T` 上传获取 `public_url`。
-3. 调用 `generate_image`（未指定画布时省略 `project_id`），保存 `task_id` 与 `idempotency_key`。
-4. 循环调用 `get_task(task_id=..., wait_seconds=20)` 直到完成，将成品下载到本地工作区，并返回本地路径、消耗积分与 `canvas_url`。
+# `/vivareel-image`
+
+简体中文 · [English](../docs/en/commands/vivareel-image.md)
+
+请加载 `vivareel-canvas` 技能，按共享生成流程完成图片任务。根据是否有参考图选择文生图或图生图，通过 `generate_image` 提交，参考图使用 `urls`。
 
 用户需求：$ARGUMENTS
