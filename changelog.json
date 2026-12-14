@@ -1,0 +1,49 @@
+{
+  "latest": "1.0.0",
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-14",
+      "image": "https://raw.githubusercontent.com/smaix-go/vivareel-plugin/main/assets/release-v1.0.0.jpg",
+      "title": {
+        "zh": "VivaReel Plugin 正式上线 · 多客户端 MCP 与短剧技能包",
+        "en": "VivaReel Plugin Launch · Multi-Client MCP & Script Skills",
+        "fr": "Lancement de VivaReel Plugin · MCP multi-clients & Skills",
+        "id": "Peluncuran VivaReel Plugin · MCP Multi-Klien & Skill Naskah"
+      },
+      "summary": {
+        "zh": "将 VivaReel 的短剧剧本创作与云端视觉生成能力直接接入你常用的 AI 客户端。剧本创作由客户端模型执行、不消耗积分；图片、视频、视频换人与音频生成通过 OAuth 2.1 授权直接同步至远程画布。",
+        "en": "Connect VivaReel scriptwriting and cloud media generation directly to your daily AI client. Scripts run on your own client LLM with zero credits spent, while images, video, face swaps, and audio sync straight to your VivaReel canvas via OAuth 2.1.",
+        "fr": "Connectez la création de scénarios et la génération média VivaReel à votre client IA habituel. Les scripts s’exécutent sur votre modèle client sans déduire de points, et les médias se synchronisent sur votre canevas via OAuth 2.1.",
+        "id": "Hubungkan penulisan naskah dan pembuatan media VivaReel langsung ke klien AI Anda. Naskah berjalan di LLM klien tanpa memotong poin, sementara gambar, video, face swap, dan audio tersinkron ke kanvas via OAuth 2.1."
+      },
+      "url": "https://github.com/smaix-go/vivareel-plugin/releases/tag/v1.0.0",
+      "changes": {
+        "zh": [
+          "内置短剧剧本与分镜创作技能（12 种风格预设，本地模型执行、不扣积分）",
+          "支持基于 OAuth 2.1 + PKCE 的远程 Streamable HTTP MCP 接入",
+          "提供生图、生视频、视频换人、生音频、积分预估与画布实时同步等 12 个工具",
+          "支持 SevenGo、Antigravity、Cursor、Claude Code、Codex 与 Qoder"
+        ],
+        "en": [
+          "Added scriptwriting and storyboard skills with 12 style presets (runs on your client LLM, 0 credits spent)",
+          "Added remote Streamable HTTP MCP server with OAuth 2.1 + PKCE authentication",
+          "Shipped 12 MCP tools covering image, video, face swap, audio, credit estimation, and live canvas placement",
+          "Added guides and support for SevenGo, Antigravity, Cursor, Claude Code, Codex, and Qoder"
+        ],
+        "fr": [
+          "Ajout des skills de scénario et storyboard avec 12 styles prédéfinis (modèle client, 0 point consommé)",
+          "Connexion MCP distante Streamable HTTP avec authentification OAuth 2.1 + PKCE",
+          "12 outils MCP pour image, vidéo, échange de personnage, audio, estimation de points et synchronisation canevas",
+          "Compatibilité documentée pour SevenGo, Antigravity, Cursor, Claude Code, Codex et Qoder"
+        ],
+        "id": [
+          "Menambahkan skill penulisan naskah & storyboard dengan 12 preset gaya (memakai LLM klien, 0 poin)",
+          "Mendukung server MCP jarak jauh Streamable HTTP dengan autentikasi OAuth 2.1 + PKCE",
+          "Menyediakan 12 alat MCP untuk gambar, video, face swap, audio, estimasi poin, dan sinkronisasi kanvas",
+          "Panduan siap pakai untuk SevenGo, Antigravity, Cursor, Claude Code, Codex, dan Qoder"
+        ]
+      }
+    }
+  ]
+}
